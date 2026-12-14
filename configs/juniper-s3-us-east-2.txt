@@ -1,5 +1,5 @@
 /* S3 prefix list for us-east-2 */
-/* Last updated: 2026-11-14 00:28:15 UTC */
+/* Last updated: 2026-12-14 21:58:01 UTC */
 policy-options {
     prefix-list aws-s3-us-east-2 {
         1.178.8.0/24 orlonger;
@@ -8,6 +8,9 @@ policy-options {
         16.15.124.0/22 orlonger;
         16.15.128.0/22 orlonger;
         16.15.132.0/22 orlonger;
+        16.15.136.0/22 orlonger;
+        16.15.140.0/22 orlonger;
+        16.15.144.0/22 orlonger;
         16.15.28.0/22 orlonger;
         18.34.252.0/22 orlonger;
         18.34.72.0/21 orlonger;
