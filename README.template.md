@@ -83,9 +83,12 @@ To automatically trigger updates when AWS publishes a new ip-ranges.json file:
    - `GITHUB_REPOS` - Comma-separated list of repositories (e.g., `s3-only-pubvif,AWS-Geofeed`)
 
 4. Create a GitHub Personal Access Token:
-   - Go to GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)
-   - Generate new token with `repo` scope
-   - Store securely in Lambda environment variables
+   - Go to GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens
+   - Select only the repositories listed in `GITHUB_REPOS` and grant the repository permission **Contents: Read and write**, which is what the `repository_dispatch` API requires
+   - Set an expiry date and store the token securely (for example in AWS Secrets Manager instead of a plain Lambda environment variable)
+5. Give the function its own execution role that is only allowed to write to its own CloudWatch Logs log group, and set a retention period on that log group.
+
+The function sends one `repository_dispatch` event per repository and expects HTTP status 204 from GitHub. If any repository does not return 204 (for example because the token has expired or was revoked) or the request fails or times out after 15 seconds, the function raises an error after all repositories were contacted. The invocation then counts in the Lambda `Errors` metric, so a CloudWatch alarm on that metric will notify you. Lambda retries failed asynchronous invocations, which can trigger a repository that already succeeded a second time; the workflows are safe to run repeatedly.
 
 ### Testing the Webhook
 
